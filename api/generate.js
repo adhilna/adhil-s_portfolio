@@ -29,12 +29,12 @@ export default async function handler(req, res) {
   }
   usage.set(ip, entry);
 
-  const apiKey = process.env.GOOGLE_API_KEY;
+  const apiKey = import.meta.env.VITE_GOOGLE_API_KEY;
   if (!apiKey) return res.status(500).json({ error: 'Server misconfigured: missing API key' });
 
   try {
     const googleRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

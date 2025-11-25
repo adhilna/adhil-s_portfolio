@@ -53,13 +53,18 @@ export const AIChatWidget = () => {
       If the answer isn't in the context, say "I don't have that info, but you can email Adhil directly!"
     `;
 
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prompt: context + "\n\nUser Question: " + input
-        })
-      });
+      const apiKey = import.meta.env.VITE_GOOGLE_API_KEY;
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: context + "\n\nUser Question: " + input }] }]
+          })
+        }
+      );
+
 
       const json = await res.json();
 
@@ -68,15 +73,15 @@ export const AIChatWidget = () => {
       }
 
       const reply =
-        json.reply ||
-        json?.raw?.candidates?.[0]?.content?.parts?.[0]?.text ||
-        "Sorry — I couldn't generate a response.";
+        json?.candidates?.[0]?.content?.parts?.[0]?.text ??
+        (json?.error?.message || "Sorry — I couldn't generate a response.");
 
       const aiMessage: Message = {
         role: 'ai',
         content: reply,
         id: `ai-${Date.now()}`
       };
+
 
       setMessages(prev => [...prev, aiMessage]);
     } catch (error: unknown) {
@@ -137,8 +142,8 @@ export const AIChatWidget = () => {
                 </div>
                 <div
                   className={`p-3 max-w-[85%] prose prose-invert prose-sm ${msg.role === 'ai'
-                      ? 'bg-white/5 border border-white/5 text-gray-300 rounded-r-xl rounded-bl-xl'
-                      : 'bg-primary text-white rounded-l-xl rounded-br-xl'
+                    ? 'bg-white/5 border border-white/5 text-gray-300 rounded-r-xl rounded-bl-xl'
+                    : 'bg-primary text-white rounded-l-xl rounded-br-xl'
                     }`}
                   dangerouslySetInnerHTML={{ __html: marked.parse(msg.content) }}
                 />
