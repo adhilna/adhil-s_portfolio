@@ -1,8 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { marked } from 'marked';
 
-const GEMINI_API_KEY = "AIzaSyCr18ZQHzbnK4lFGrkfMXosNqu13UGDuQk";
-
 interface Message {
   role: 'user' | 'ai';
   content: string;
@@ -45,32 +43,34 @@ export const AIChatWidget = () => {
     setIsLoading(true);
 
     try {
-      // Scrape context from the page
       const context = `
-        You are an AI assistant for Adhil NA's portfolio website. 
-        Here is Adhil's profile data:
-        ${document.body.innerText.replace(/\s+/g, ' ').substring(0, 5000)}
-        
-        Answer the user's question based strictly on this information.
-        Be professional, concise (under 50 words usually), and friendly.
-        If the answer isn't in the context, say "I don't have that info, but you can email Adhil directly!"
-      `;
+      You are an AI assistant for Adhil NA's portfolio website. 
+      Here is Adhil's profile data:
+      ${document.body.innerText.replace(/\s+/g, ' ').substring(0, 5000)}
 
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${GEMINI_API_KEY}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [{ text: context + "\n\nUser Question: " + input }]
-            }]
-          })
-        }
-      );
+      Answer the user's question based strictly on this information.
+      Be professional, concise (under 50 words usually), and friendly.
+      If the answer isn't in the context, say "I don't have that info, but you can email Adhil directly!"
+    `;
 
-      const data = await response.json();
-      const reply = data.candidates[0].content.parts[0].text;
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: context + "\n\nUser Question: " + input
+        })
+      });
+
+      const json = await res.json();
+
+      if (!res.ok) {
+        throw new Error(json?.error || 'AI unavailable. Try later.');
+      }
+
+      const reply =
+        json.reply ||
+        json?.raw?.candidates?.[0]?.content?.parts?.[0]?.text ||
+        "Sorry — I couldn't generate a response.";
 
       const aiMessage: Message = {
         role: 'ai',
@@ -79,11 +79,12 @@ export const AIChatWidget = () => {
       };
 
       setMessages(prev => [...prev, aiMessage]);
-    } catch (error) {
+    } catch (error: unknown) {
       console.error(error);
+      const message = error instanceof Error ? error.message : String(error);
       const errorMessage: Message = {
         role: 'ai',
-        content: "Sorry, I'm having trouble connecting to my brain right now. Please try again!",
+        content: message || "Sorry, I'm having trouble connecting to my brain right now. Please try again!",
         id: `error-${Date.now()}`
       };
       setMessages(prev => [...prev, errorMessage]);
@@ -135,16 +136,15 @@ export const AIChatWidget = () => {
                   {msg.role === 'ai' ? '🤖' : '👤'}
                 </div>
                 <div
-                  className={`p-3 max-w-[85%] prose prose-invert prose-sm ${
-                    msg.role === 'ai'
+                  className={`p-3 max-w-[85%] prose prose-invert prose-sm ${msg.role === 'ai'
                       ? 'bg-white/5 border border-white/5 text-gray-300 rounded-r-xl rounded-bl-xl'
                       : 'bg-primary text-white rounded-l-xl rounded-br-xl'
-                  }`}
+                    }`}
                   dangerouslySetInnerHTML={{ __html: marked.parse(msg.content) }}
                 />
               </div>
             ))}
-            
+
             {isLoading && (
               <div className="flex gap-3">
                 <div className="w-6 h-6 rounded-full bg-white/10 flex-shrink-0 flex items-center justify-center text-xs mt-1">🤖</div>
