@@ -12,7 +12,7 @@ export const ProfileSidebar = () => {
   useEffect(() => {
     const typeLoop = () => {
       const currentWord = TECH_WORDS[wordIndexRef.current];
-      
+
       if (isDeletingRef.current) {
         setTypedText(currentWord.substring(0, charIndexRef.current - 1));
         charIndexRef.current--;
@@ -89,7 +89,7 @@ export const ProfileSidebar = () => {
             </a>
           </div>
         </div>
-        
+
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-secondary border border-white/5">
             <i className="fas fa-phone-alt text-xs"></i>

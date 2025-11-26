@@ -18,7 +18,7 @@ export const ExperienceSection = () => {
             <div className="relative">
               <div className="absolute -left-[29px] w-3 h-3 bg-secondary rounded-full border-2 border-panel"></div>
               <h4 className="text-base font-bold text-white">Full Stack Developer Intern</h4>
-              <span className="text-xs text-secondary mb-1 block">Sept 2024 — Present</span>
+              <span className="text-xs text-secondary mb-1 block">Sept 2024 — March 2025</span>
               <p className="text-sm text-gray-400 mb-2">Febno Technologies, Calicut</p>
               <ul className="text-xs text-gray-500 leading-relaxed list-disc list-outside ml-4 space-y-1">
                 <li>Production-grade projects using Django & React.</li>

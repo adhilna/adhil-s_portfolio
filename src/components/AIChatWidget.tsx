@@ -12,7 +12,7 @@ export const AIChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'ai',
-      content: "Hi! I'm Adhil's AI assistant powered by Gemini ✨. Ask me anything about his projects, skills, or experience!",
+      content: "Hi! I'm Adhil's AI assistant✨. Ask me anything about his projects, skills, or experience!",
       id: 'welcome'
     }
   ]);
@@ -54,7 +54,6 @@ export const AIChatWidget = () => {
     `;
 
       const apiKey = import.meta.env.VITE_GOOGLE_API_KEY;
-      console.log("API KEY IN CLIENT:", apiKey);
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
         {

@@ -5,7 +5,7 @@ export const ProjectsSection = () => {
       category: "Freelancing Platform",
       categoryColor: "text-primary",
       description: "Django, React, AWS, WebSockets, Razorpay.",
-      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      image: "/skillconnect_img.png",
       github: "https://github.com/adhilna/skillconnect",
       live: "https://skillconnect.buzz/"
     },
@@ -14,15 +14,16 @@ export const ProjectsSection = () => {
       category: "Productivity",
       categoryColor: "text-secondary",
       description: "React, Django Rest Framework, JWT Auth.",
-      image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      github: "https://github.com/adhilna/To-Do"
+      image: "/todo_img.png",
+      github: "https://github.com/adhilna/To-Do",
+      linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7351482356974641152/"
     },
     {
-      title: "Menu QR Generator",
+      title: "QR Generator",
       category: "Utility Tool",
       categoryColor: "text-accent",
-      description: "Django, Tailwind CSS, Contactless dining.",
-      image: "https://images.unsplash.com/photo-1517292987719-0369a794ec0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      description: "Django, Tailwind CSS, QR Code Generation.",
+      image: "/qr_img.png",
       github: "https://github.com/adhilna/Menu-QR-generator",
       live: "https://menu-qr-generator.onrender.com/"
     },
@@ -31,8 +32,9 @@ export const ProjectsSection = () => {
       category: "Frontend Design",
       categoryColor: "text-gray-400",
       description: "HTML, CSS, Bootstrap responsive design.",
-      customBg: "bg-black flex items-center justify-center",
-      customContent: <h3 className="text-3xl font-bold text-red-600 tracking-tighter">NETFLIX</h3>,
+      // customBg: "bg-black flex items-center justify-center",
+      // customContent: <h3 className="text-3xl font-bold text-red-600 tracking-tighter">NETFLIX</h3>,
+      image: "/netflix_img.png",
       live: "https://netflixclone-eight-snowy.vercel.app/"
     },
     {
@@ -40,8 +42,9 @@ export const ProjectsSection = () => {
       category: "API Integration",
       categoryColor: "text-blue-400",
       description: "Real-time weather data with OpenWeather API.",
-      customBg: "bg-blue-900 flex items-center justify-center",
-      customContent: <i className="fas fa-cloud-sun text-4xl text-white"></i>,
+      // customBg: "bg-blue-900 flex items-center justify-center",
+      // customContent: <i className="fas fa-cloud-sun text-4xl text-white"></i>,
+      image: "/weather_img.png",
       live: "https://weather-y.vercel.app"
     },
     {
@@ -49,8 +52,9 @@ export const ProjectsSection = () => {
       category: "Frontend Design",
       categoryColor: "text-gray-400",
       description: "Responsive design with HTML & CSS.",
-      customBg: "bg-gray-700 flex items-center justify-center",
-      customContent: <i className="fas fa-university text-4xl text-white"></i>,
+      // customBg: "bg-gray-700 flex items-center justify-center",
+      // customContent: <i className="fas fa-university text-4xl text-white"></i>,
+      image: "/university_img.png",
       live: "https://university-demo-2psv.vercel.app"
     }
   ];
@@ -69,14 +73,14 @@ export const ProjectsSection = () => {
                 project.customContent
               ) : (
                 <>
-                  <img 
-                    src={project.image} 
+                  <img
+                    src={project.image}
                     alt={project.title}
-                    loading="lazy" 
-                    decoding="async" 
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                  <div className="absolute inset-0 bg-black/ group-hover:bg-black/20 transition-colors"></div>
                 </>
               )}
             </div>
@@ -93,6 +97,11 @@ export const ProjectsSection = () => {
                 {project.live && (
                   <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-white hover:text-primary">
                     <i className="fas fa-external-link-alt"></i> Live
+                  </a>
+                )}
+                {project.linkedin && (
+                  <a href={project.linkedin} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-white hover:text-primary">
+                    <i className="fab fa-linkedin"></i> LinkedIn
                   </a>
                 )}
               </div>
