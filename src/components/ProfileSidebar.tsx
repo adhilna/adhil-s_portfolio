@@ -55,7 +55,7 @@ export const ProfileSidebar = () => {
       <div className="relative w-full h-48 mx-auto mb-2 flex flex-col items-center justify-center">
         {/* Typing Screen */}
         <div className="mb-6 h-8 flex items-center justify-center bg-black/40 px-4 py-1 rounded-lg border border-white/5">
-          <span className="text-gray-500 mr-2 text-xs">admin@adhil:~#</span>
+          <span className="text-gray-500 mr-2 text-xs">@adhil:~#</span>
           <span className="font-mono text-lg font-bold text-primary tracking-widest">{typedText}</span>
           <span className="w-2 h-5 bg-secondary animate-pulse ml-1"></span>
         </div>
@@ -124,7 +124,7 @@ export const ProfileSidebar = () => {
       </div>
 
       <a
-        href="/resume.pdf"
+        href="/Adhil's_cv.pdf"
         download
         className="block w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-black font-bold text-sm shadow-lg shadow-orange-500/20 hover:scale-[1.02] transition-transform"
       >
