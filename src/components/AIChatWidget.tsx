@@ -32,67 +32,74 @@ export const AIChatWidget = () => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
 
+    // Add user message to UI
     const userMessage: Message = {
       role: 'user',
       content: input,
       id: `user-${Date.now()}`
     };
-
     setMessages(prev => [...prev, userMessage]);
     setInput("");
     setIsLoading(true);
 
     try {
-      const context = `
-      You are an AI assistant for Adhil NA's portfolio website. 
-      Here is Adhil's profile data:
-      ${document.body.innerText.replace(/\s+/g, ' ').substring(0, 5000)}
+      // Build a trimmed page context (keeps payload small)
+      const pageText = document.body.innerText.replace(/\s+/g, " ").substring(0, 3000);
 
-      Answer the user's question based strictly on this information.
-      Be professional, concise (under 50 words usually), and friendly.
-      If the answer isn't in the context, say "I don't have that info, but you can email Adhil directly!"
-    `;
+      const prompt =
+        `You are an AI assistant for Adhil NA's portfolio website.\n` +
+        `Use ONLY the following context to answer the user's question.\n` +
+        `If the information isn't found, reply: "I don't have that info, but you can email Adhil directly!"\n\n` +
+        `Context:\n${pageText}\n\n` +
+        `User Question: ${input}`;
 
-      const apiKey = import.meta.env.VITE_GOOGLE_API_KEY;
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: context + "\n\nUser Question: " + input }] }]
-          })
-        }
-      );
+      // Call YOUR backend, not Google directly
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt }),
+      });
 
-
-      const json = await res.json();
-
+      // Handle rate limits and errors
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(json?.error || 'AI unavailable. Try later.');
+        const retry = res.headers.get("Retry-After");
+        if (res.status === 429) {
+          throw new Error(
+            retry
+              ? `Too many requests. Please wait ${retry} seconds and try again.`
+              : `Too many requests. Please try again shortly.`
+          );
+        }
+        throw new Error(data?.error || "AI unavailable. Try later.");
       }
 
+      // Extract the AI reply
       const reply =
-        json?.candidates?.[0]?.content?.parts?.[0]?.text ??
-        (json?.error?.message || "Sorry — I couldn't generate a response.");
+        data?.reply ||
+        data?.raw?.candidates?.[0]?.content?.parts?.[0]?.text ||
+        "Sorry — I couldn't generate a response.";
 
       const aiMessage: Message = {
-        role: 'ai',
+        role: "ai",
         content: reply,
         id: `ai-${Date.now()}`
       };
 
-
       setMessages(prev => [...prev, aiMessage]);
+
     } catch (error: unknown) {
       console.error(error);
       const message = error instanceof Error ? error.message : String(error);
+
       const errorMessage: Message = {
-        role: 'ai',
-        content: message || "Sorry, I'm having trouble connecting to my brain right now. Please try again!",
+        role: "ai",
+        content: message || "Sorry, I'm having trouble connecting right now. Please try again!",
         id: `error-${Date.now()}`
       };
+
       setMessages(prev => [...prev, errorMessage]);
+
     } finally {
       setIsLoading(false);
     }
