@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
-const GEMINI_API_KEY = import.meta.env.VITE_GOOGLE_API_KEY;
 
 export const ContactSection = () => {
   const [message, setMessage] = useState("");
@@ -17,36 +16,25 @@ export const ContactSection = () => {
     setIsPolishing(true);
 
     try {
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [{
-                text: `Rewrite the contact message for professionalism and politeness. Return only the improved message. Do not add explanations or options.
-                Message: "${message}"`
-              }]
-            }]
-          })
-        }
-      );
+      // 1. CHANGE THIS FETCH URL to '/api/refine'
+      const response = await fetch('/api/refine', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message }) // Send just the message
+      });
 
       const data = await response.json();
-      const polishedText =
-        data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
-        data?.error?.message ||
-        "Could not polish message.";
-      if (!data.candidates) {
-        console.error("Gemini error response:", data);
+
+      // 2. DRILL DOWN into the data correctly
+      const polishedText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+
+      if (!polishedText) {
+        console.error("AI Error:", data);
         toast.error("Could not polish message. Try again!");
-        setIsPolishing(false);
         return;
       }
 
-
-      // Animate the replacement
+      // 3. Keep your existing animation logic
       const messageInput = document.getElementById('messageInput') as HTMLTextAreaElement;
       if (messageInput) {
         messageInput.style.opacity = '0.5';

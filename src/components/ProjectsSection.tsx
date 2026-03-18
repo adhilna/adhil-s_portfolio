@@ -10,6 +10,14 @@ export const ProjectsSection = () => {
       live: "https://skillconnect.buzz/"
     },
     {
+      title: "IUML Registration Window",
+      category: "Event Registration",
+      categoryColor: "text-green-400",
+      description: "Live project with across 2000+ users",
+      image: "/iuml_dashboard.png",
+      live: "https://iuml.hybrixtechnologies.com/"
+    },
+    {
       title: "To-Do List App",
       category: "Productivity",
       categoryColor: "text-secondary",
@@ -32,8 +40,6 @@ export const ProjectsSection = () => {
       category: "Frontend Design",
       categoryColor: "text-gray-400",
       description: "HTML, CSS, Bootstrap responsive design.",
-      // customBg: "bg-black flex items-center justify-center",
-      // customContent: <h3 className="text-3xl font-bold text-red-600 tracking-tighter">NETFLIX</h3>,
       image: "/netflix_img.png",
       live: "https://netflixclone-eight-snowy.vercel.app/"
     },
@@ -42,8 +48,6 @@ export const ProjectsSection = () => {
       category: "API Integration",
       categoryColor: "text-blue-400",
       description: "Real-time weather data with OpenWeather API.",
-      // customBg: "bg-blue-900 flex items-center justify-center",
-      // customContent: <i className="fas fa-cloud-sun text-4xl text-white"></i>,
       image: "/weather_img.png",
       live: "https://weather-y.vercel.app"
     },
@@ -52,8 +56,6 @@ export const ProjectsSection = () => {
       category: "Frontend Design",
       categoryColor: "text-gray-400",
       description: "Responsive design with HTML & CSS.",
-      // customBg: "bg-gray-700 flex items-center justify-center",
-      // customContent: <i className="fas fa-university text-4xl text-white"></i>,
       image: "/university_img.png",
       live: "https://university-demo-2psv.vercel.app"
     }
@@ -68,21 +70,16 @@ export const ProjectsSection = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6">
         {projects.map((project, index) => (
           <div key={index} className="group relative rounded-xl overflow-hidden cursor-pointer bg-white/5 border border-white/5 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-            <div className={`h-40 ${project.customBg || 'bg-gray-800 relative'}`}>
-              {project.customContent ? (
-                project.customContent
-              ) : (
-                <>
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-black/ group-hover:bg-black/20 transition-colors"></div>
-                </>
-              )}
+            <div className="h-48 overflow-hidden bg-zinc-900 relative group">
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
+              />
+              {/* Modern Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
             </div>
             <div className="p-5">
               <h3 className="text-lg font-bold text-white">{project.title}</h3>

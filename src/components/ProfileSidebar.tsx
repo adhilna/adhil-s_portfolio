@@ -1,6 +1,28 @@
 import { useEffect, useState, useRef } from 'react';
 
-const TECH_WORDS = ["DJANGO", "PYTHON", "REACT", "AWS", "FULLSTACK", "DEPLOY"];
+const TECH_WORDS = [
+  "PYTHON",
+  "DJANGO",
+  "DJANGO REST FRAMEWORK",
+  "FASTAPI",
+  "POSTGRESQL",
+  "REDIS",
+  "CELERY",
+  "WEBSOCKETS",
+  "DJANGO CHANNELS",
+  "REACT",
+  "VITE",
+  "NGINX",
+  "AWS",
+  "GCP",
+  "DOCKER",
+  "AI INTEGRATION",
+  "LLM BASICS",
+  "REST API",
+  "GIT",
+  "LINUX",
+  "DEPLOYMENT"
+];
 
 export const ProfileSidebar = () => {
   const [typedText, setTypedText] = useState("");
