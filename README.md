@@ -16,14 +16,19 @@ npm run lint
 npm run build
 ```
 
-### Run the API locally
+### Run the AI locally (needs a Gemini key)
 
-The contact "Polish with AI" and the AI chat widget call `/api/generate` and `/api/refine`.
-Run them with Vercel CLI:
+`npm run dev` mounts `api/generate.js` + `api/refine.js` on the Vite dev server, so the
+chat widget and contact "Polish with AI" work locally — **as long as `GOOGLE_API_KEY` is set**.
+Without it you'll see "AI assistant is unavailable right now" (that's the graceful fallback).
 
 ```sh
-vercel dev           # serves the frontend + api/ functions together
+cp .env.example .env.local   # then paste your key from https://aistudio.google.com/apikey
+npm run dev
 ```
+
+Alternative: `npm run dev:vercel` (Vercel CLI) serves frontend + functions exactly like production.
+The key is only ever read by the serverless functions — never by frontend code.
 
 ### Environment variables (names only — never commit values)
 
