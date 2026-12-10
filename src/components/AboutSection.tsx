@@ -1,49 +1,98 @@
-export const AboutSection = () => {
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import { Blocks, Code2, Server, ShieldCheck, CreditCard, Gauge, Users } from "lucide-react";
+import { profile, stats } from "@/data/profile";
+import { Reveal, SectionHeading, spotlight } from "./Reveal";
+
+const dayIcons = [Blocks, ShieldCheck, CreditCard, Gauge, Server, Users];
+
+function CountUp({ target, suffix }: { target: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setValue(target); return; }
+    const start = performance.now(); const dur = 1400;
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / dur, 1);
+      setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, target]);
+  return <span ref={ref}>{value.toLocaleString()}{suffix}</span>;
+}
+
+export function AboutSection() {
   return (
-    <section id="about">
-      <header className="mb-6">
-        <h2 className="text-3xl font-bold text-white section-title">Professional Summary</h2>
-      </header>
-      <p className="text-gray-400 leading-relaxed mb-8">
-        Full-stack developer with expertise in <span className="text-white font-medium">Django</span>, <span className="text-white font-medium">React</span>, and cloud deployment. 
-        Currently building scalable web applications with real-time features, payment integration, and production deployment on AWS. 
-        Proven ability to deliver end-to-end solutions from development to CI/CD automation.
-      </p>
+    <section id="about" className="scroll-mt-24 py-20 sm:py-24" aria-labelledby="about-heading">
+      <div className="container">
+        <SectionHeading eyebrow="// about" title="Owns it end to end." id="about-heading" />
 
-      <h3 className="text-xl font-bold text-white mb-6">Technical Expertise</h3>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
-        <div className="skill-card p-5 bg-white/5 rounded-xl border border-white/5 hover:border-primary/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group">
-          <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i className="fas fa-server text-primary text-2xl"></i>
-          </div>
-          <h4 className="text-white font-bold mb-2">Backend Development</h4>
-          <p className="text-sm text-gray-400">Python, Django, DRF, PostgreSQL, Django Channels, JWT Authentication.</p>
+        <div className="mt-10 grid gap-4 lg:grid-cols-3">
+          <Reveal className="lg:col-span-2">
+            <article onMouseMove={spotlight} className="glass-card h-full rounded-3xl p-7 sm:p-8">
+              <h3 className="font-display text-xl font-semibold">Professional summary</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{profile.summary}</p>
+            </article>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="glass-card h-full rounded-3xl overflow-hidden" aria-label="Terminal-style about snippet">
+              <div className="flex items-center gap-2 border-b border-border/70 px-4 py-3" aria-hidden>
+                <span className="h-3 w-3 rounded-full bg-red-500/80" /><span className="h-3 w-3 rounded-full bg-amber-400/80" /><span className="h-3 w-3 rounded-full bg-emerald-400/80" />
+                <span className="ml-2 font-mono text-xs text-muted-foreground">adhil@production:~</span>
+              </div>
+              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed">
+                <code>
+                  <span className="text-primary">$</span> whoami{"\n"}
+                  <span className="text-foreground">Python Full Stack Developer</span>{"\n"}
+                  <span className="text-primary">$</span> cat stack.txt{"\n"}
+                  <span className="text-muted-foreground">django · fastapi · react · aws · gcp</span>{"\n"}
+                  <span className="text-primary">$</span> ./current_role --company GEOSYS{"\n"}
+                  <span className="text-muted-foreground">multi-tenant SaaS, end to end</span>{"\n"}
+                  <span className="text-primary">$</span> status <span className="text-emerald-400">● open_to_work</span>
+                </code>
+              </pre>
+            </div>
+          </Reveal>
         </div>
 
-        <div className="skill-card p-5 bg-white/5 rounded-xl border border-white/5 hover:border-secondary/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-secondary/10 transition-all duration-300 group">
-          <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i className="fab fa-react text-secondary text-2xl"></i>
-          </div>
-          <h4 className="text-white font-bold mb-2">Frontend Development</h4>
-          <p className="text-sm text-gray-400">React, Redux, Angular, JavaScript, HTML5, CSS3, Tailwind CSS.</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {profile.dayToDay.map((item, i) => {
+            const Icon = dayIcons[i] ?? Code2;
+            return (
+              <Reveal key={item.title} delay={i * 0.06}>
+                <article onMouseMove={spotlight} className="glass-card h-full rounded-3xl p-6 transition-transform hover:-translate-y-1">
+                  <Icon className="h-6 w-6 text-primary" aria-hidden />
+                  <h3 className="font-display mt-4 font-semibold">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
-        <div className="skill-card p-5 bg-white/5 rounded-xl border border-white/5 hover:border-accent/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/10 transition-all duration-300 group">
-          <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i className="fab fa-aws text-accent text-2xl"></i>
+        <div id="impact" className="mt-14 scroll-mt-28" aria-label="Impact stats">
+          <Reveal><h3 className="font-display text-2xl font-bold">Impact in verified numbers</h3></Reveal>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {stats.map((s, i) => (
+              <Reveal key={s.label} delay={i * 0.07}>
+                <div onMouseMove={spotlight} className="glass-card h-full rounded-3xl p-6 text-center">
+                  <p className="font-display text-4xl font-bold text-gradient">
+                    {s.value !== null ? <CountUp target={s.value} suffix={s.suffix} /> : "AWS + GCP"}
+                  </p>
+                  <p className="mt-2 text-sm font-semibold">{s.label}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.detail}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
-          <h4 className="text-white font-bold mb-2">Cloud & DevOps</h4>
-          <p className="text-sm text-gray-400">AWS (EC2, S3), NGINX, Systemd, GitHub Actions (CI/CD), Linux Administration.</p>
-        </div>
-
-        <div className="skill-card p-5 bg-white/5 rounded-xl border border-white/5 hover:border-green-500/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-green-500/10 transition-all duration-300 group">
-          <div className="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i className="fas fa-plug text-green-500 text-2xl"></i>
-          </div>
-          <h4 className="text-white font-bold mb-2">Integrations</h4>
-          <p className="text-sm text-gray-400">WebSocket, Razorpay Integration, Real-time Communication, RESTful APIs.</p>
         </div>
       </div>
     </section>
   );
-};
+}

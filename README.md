@@ -1,73 +1,57 @@
-# Welcome to your Lovable project
+# Adhil NA — Portfolio
 
-## Project info
+Personal portfolio of **Adhil NA**, Python Full Stack Developer (Django, FastAPI, React).
+Dark-first single-page site with an AI assistant backed by Vercel serverless functions.
 
-**URL**: https://lovable.dev/projects/d7057cbb-2cf2-4b6c-b17b-51635bd2498e
+## Stack
 
-## How can I edit this code?
+Vite · React · TypeScript · Tailwind CSS · Framer Motion · Lucide · Gemini API (server-side proxy)
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/d7057cbb-2cf2-4b6c-b17b-51635bd2498e) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run locally
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm run dev          # frontend only (AI features need the serverless functions below)
+npm run lint
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+### Run the API locally
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+The contact "Polish with AI" and the AI chat widget call `/api/generate` and `/api/refine`.
+Run them with Vercel CLI:
 
-**Use GitHub Codespaces**
+```sh
+vercel dev           # serves the frontend + api/ functions together
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Environment variables (names only — never commit values)
 
-## What technologies are used for this project?
+| Variable | Where | Purpose |
+|---|---|---|
+| `GOOGLE_API_KEY` | Vercel project env (server-side only) | Gemini API key used by `api/generate.js` and `api/refine.js` |
 
-This project is built with:
+Set it in Vercel → Settings → Environment Variables (and in `.env.local` for `vercel dev`).
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Edit content (no component edits needed)
 
-## How can I deploy this project?
+All copy lives in typed files under `src/data/`:
 
-Simply open [Lovable](https://lovable.dev/projects/d7057cbb-2cf2-4b6c-b17b-51635bd2498e) and click on Share -> Publish.
+- `src/data/profile.ts` — name, title, links, summary, verified stats, marquee
+- `src/data/experience.ts` — roles & bullets (newest first)
+- `src/data/projects.ts` — projects, stack, case studies, `liveUrl` / `githubUrl`
+  - Set a project's `liveUrl` only when its demo is actually back online; the button renders only then.
+- `src/data/skills.ts` — skill groups, education, certifications
 
-## Can I connect a custom domain to my Lovable project?
+To update the resume: replace `public/Adhil_NA_Resume.pdf` (every download button points there).
 
-Yes, you can!
+## Deploy
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Push to `main` and Vercel deploys automatically (or import the repo in Vercel).
+The redesign work lived on branch `redesign-2026` before merging.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Notes on TODOs
+
+Greppable `TODO` markers remain where facts weren't provided: exact SentinelDocs/IUML/portfolio
+repo URLs, live demo URLs (offline), real project screenshots (styled SVG architecture diagrams
+are shown meanwhile), and parts of the case studies (problem / challenges).

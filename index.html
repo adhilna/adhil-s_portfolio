@@ -1,30 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Adhil NA | Full Stack Developer</title>
-    <meta name="description" content="Portfolio of Adhil NA, a Full Stack Developer specializing in Django, React, and Cloud deployment." />
+    <title>Adhil NA | Python Full Stack Developer (Django, FastAPI, React)</title>
+    <meta name="description" content="Adhil NA — Python Full Stack Developer (Django, FastAPI, React) building multi-tenant SaaS at GEOSYS. Owns projects end to end, mentors juniors, handles AWS/GCP deployments and Linux production servers." />
     <meta name="author" content="Adhil NA" />
-
-    <meta property="og:title" content="Adhil NA | Full Stack Developer" />
-    <meta property="og:description" content="Portfolio of Adhil NA, a Full Stack Developer specializing in Django, React, and Cloud deployment." />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#08080c" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="canonical" href="https://adhil-s-portfolio.vercel.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
+    <meta property="og:url" content="https://adhil-s-portfolio.vercel.app/" />
+    <meta property="og:title" content="Adhil NA | Python Full Stack Developer (Django, FastAPI, React)" />
+    <meta property="og:description" content="I build and ship production-grade SaaS products, from API to deployment. Django · FastAPI · React · REST APIs · AWS · DevOps" />
+    <meta property="og:image" content="https://adhil-s-portfolio.vercel.app/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:title" content="Adhil NA | Python Full Stack Developer" />
+    <meta name="twitter:description" content="Django · FastAPI · React · REST APIs · AWS · DevOps — production-grade SaaS, from API to deployment." />
+    <meta name="twitter:image" content="https://adhil-s-portfolio.vercel.app/og-image.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // Apply saved theme before paint (dark by default)
+      try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Adhil NA",
+      "jobTitle": "Python Full Stack Developer",
+      "url": "https://adhil-s-portfolio.vercel.app/",
+      "email": "mailto:adhilchy11@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Pattambi", "addressRegion": "Kerala", "addressCountry": "IN" },
+      "sameAs": [
+        "https://linkedin.com/in/adhil-na-a83154339",
+        "https://github.com/adhilna"
+      ],
+      "knowsAbout": ["Django", "FastAPI", "React", "PostgreSQL", "AWS", "GCP", "REST APIs", "Razorpay"]
+    }
+    </script>
   </head>
-
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
