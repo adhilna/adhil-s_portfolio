@@ -5,6 +5,19 @@ import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { projects, type Project } from "@/data/projects";
 import { Reveal, SectionHeading, spotlight } from "./Reveal";
 
+function ProjectVisual({ project }: { project: Project }) {
+  if (project.coverImage) {
+    return (
+      <div className="relative h-52 overflow-hidden">
+        <img src={project.coverImage} alt={`${project.title} — ${project.subtitle} screenshot`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden />
+        <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-white/85 backdrop-blur">Screenshot</span>
+      </div>
+    );
+  }
+  return <ArchitectureVisual project={project} />;
+}
+
 function ArchitectureVisual({ project }: { project: Project }) {
   return (
     <div className={`bg-gradient-to-br ${project.accent} p-5`} role="img" aria-label={`Architecture diagram for ${project.title}: ${project.architecture.map((a) => a.label).join(", ")}`}>
@@ -47,7 +60,8 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
           <button onClick={onClose} aria-label="Close case study" className="rounded-full border border-border p-2 hover:bg-muted"><X className="h-5 w-5" aria-hidden /></button>
         </div>
         <div className="p-6">
-          <ArchitectureVisual project={project} />
+          <ProjectVisual project={project} />
+          {project.coverImage && <div className="mt-4"><ArchitectureVisual project={project} /></div>}
           <dl className="mt-6 space-y-5">
             {rows.map(([k, v]) => (
               <div key={k}><dt className="font-mono text-xs uppercase tracking-widest text-primary">{k}</dt><dd className="mt-1.5 leading-relaxed text-muted-foreground">{v}</dd></div>
@@ -76,7 +90,7 @@ export function ProjectsSection() {
           {projects.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 0.08}>
               <article onMouseMove={spotlight} className="glass-card group h-full rounded-3xl transition-transform hover:-translate-y-1">
-                <ArchitectureVisual project={p} />
+                <ProjectVisual project={p} />
                 <div className="p-6 sm:p-7">
                   <h3 className="font-display text-2xl font-bold">{p.title}</h3>
                   <p className="mt-0.5 text-sm text-primary">{p.subtitle}</p>

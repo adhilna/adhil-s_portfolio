@@ -8,6 +8,8 @@ export interface Project {
   liveUrl?: string;
   /** TODO: exact repo URL for SentinelDocs / IUML (none existed in old code). */
   githubUrl: string;
+  /** Cover screenshot. Omit to fall back to the SVG architecture diagram (SentinelDocs has no screenshot yet — TODO). */
+  coverImage?: string;
   accent: string;
   architecture: { label: string; sub: string }[];
   caseStudy: { problem: string; architecture: string; role: string; challenges: string; tech: string };
@@ -53,6 +55,7 @@ export const projects: Project[] = [
       "Deployed on AWS (EC2, RDS for PostgreSQL, S3) with Celery for background tasks.",
     ],
     githubUrl: "https://github.com/adhilna/skillconnect",
+    coverImage: "/projects/skillconnect.webp",
     accent: "from-cyan-500/30 to-emerald-500/20",
     architecture: [
       { label: "React Frontend", sub: "JWT auth · RBAC" },
@@ -80,6 +83,7 @@ export const projects: Project[] = [
       "Deployed on AWS with automated CI/CD via GitHub Actions.",
     ],
     githubUrl: "https://github.com/adhilna", // TODO: exact IUML repo URL
+    coverImage: "/projects/iuml.webp",
     accent: "from-emerald-500/30 to-violet-500/20",
     architecture: [
       { label: "React + TypeScript", sub: "Vite · Tailwind CSS" },
@@ -106,6 +110,7 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://adhil-s-portfolio.vercel.app",
     githubUrl: "https://github.com/adhilna", // TODO: exact portfolio repo URL
+    coverImage: "/projects/portfolio.webp",
     accent: "from-fuchsia-500/30 to-cyan-500/20",
     architecture: [
       { label: "React SPA", sub: "This portfolio" },

@@ -33,20 +33,20 @@ export function AboutSection() {
         <SectionHeading eyebrow="// about" title="Owns it end to end." id="about-heading" />
 
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
-          <Reveal className="lg:col-span-2">
+          <Reveal className="min-w-0 lg:col-span-2">
             <article onMouseMove={spotlight} className="glass-card h-full rounded-3xl p-7 sm:p-8">
               <h3 className="font-display text-xl font-semibold">Professional summary</h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">{profile.summary}</p>
             </article>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="min-w-0">
             <div className="glass-card h-full rounded-3xl overflow-hidden" aria-label="Terminal-style about snippet">
               <div className="flex items-center gap-2 border-b border-border/70 px-4 py-3" aria-hidden>
                 <span className="h-3 w-3 rounded-full bg-red-500/80" /><span className="h-3 w-3 rounded-full bg-amber-400/80" /><span className="h-3 w-3 rounded-full bg-emerald-400/80" />
                 <span className="ml-2 font-mono text-xs text-muted-foreground">adhil@production:~</span>
               </div>
-              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed">
+              <pre className="whitespace-pre-wrap break-words p-5 font-mono text-[12px] leading-relaxed sm:text-[13px]">
                 <code>
                   <span className="text-primary">$</span> whoami{"\n"}
                   <span className="text-foreground">Python Full Stack Developer</span>{"\n"}
