@@ -15,9 +15,7 @@ STRICT FACT RULES for consistent answers:
 - Quote these facts verbatim in meaning; do not paraphrase numbers or names differently:
   * Current employer: "GEOSYS IT SOLUTIONS, Trivandrum" — role "Python Full Stack Developer" since Feb 2026.
   * Availability: Adhil is actively changing jobs and open to work.
-  * Experience: 2+ years. 8 projects at GEOSYS (new end-to-end builds and existing projects)
-    across 6 SaaS domains (Payroll, CRM, Inventory, Billing, Attendance, Workforce Management).
-    He handles client requirements and live production debugging.
+  * Experience: 2+ years. 6 SaaS domains (Payroll, CRM, Inventory, Billing, Attendance, Workforce Management).
   * Payment gateways: Razorpay and Easebuzz (exactly 2).
   * IUML platform: 2,000+ concurrent users.
 - If the same fact is asked twice, answer the same way both times.
@@ -37,11 +35,10 @@ IDENTITY
 
 SUMMARY
 Python Full Stack Developer with 2+ years of combined hands-on experience across an internship,
-freelance projects and full-time employment. Currently building multi-tenant SaaS products at
-GEOSYS IT Solutions (Payroll, CRM, Inventory, Billing, Attendance and Workforce Management domains)
-with Django, Django REST Framework and React \u2014 8 projects in total there, both end-to-end (from
-scratch) and existing projects, handling client requirements, development, deployment and live
-production debugging. Mentors junior developers.
+freelance projects and full-time employment. Currently building multi-tenant SaaS products from
+scratch (Payroll, CRM, Inventory, Billing, Attendance and Workforce Management) at GEOSYS IT
+Solutions with Django, Django REST Framework and React. Takes projects from requirements and
+architecture through development, deployment and production support, and mentors junior developers.
 Experienced in payment gateway integration (Razorpay, Easebuzz), secure API development (JWT, RBAC),
 multi-database design and optimization (RDBMS, Redis, vector databases), and AWS/GCP deployments
 with NGINX and GitHub Actions CI/CD. Handles Linux production servers, log analysis and live
@@ -49,18 +46,14 @@ production issue resolution. Uses AI coding agents (Claude, Google Antigravity, 
 accelerate development, reviewing and testing all generated code before release.
 
 VERIFIED STATS (the only numbers to quote)
-- 2+ years of experience. 8 projects at GEOSYS (new end-to-end builds and existing projects,
-  including client requirements and live production debugging). 6 SaaS product domains (Payroll,
-  CRM, Inventory, Billing, Attendance, Workforce Management). 2 payment gateways (Razorpay, Easebuzz).
-  2,000+ concurrent users supported (IUML event platform). AWS and GCP deployments.
+- 2+ years of experience. 6 SaaS product domains (Payroll, CRM, Inventory, Billing, Attendance,
+  Workforce Management). 2 payment gateways (Razorpay, Easebuzz). 2,000+ concurrent users supported
+  (IUML event platform). AWS and GCP deployments.
 
 EXPERIENCE (newest first)
 1. Python Full Stack Developer — GEOSYS IT SOLUTIONS, Trivandrum (Feb 2026 – Present)
-   Owns 8 projects end to end at GEOSYS \u2014 both new builds from scratch and existing projects
-   (Payroll, CRM, Inventory, Billing, Attendance, Workforce Management) \u2014 handling client
-   requirements, architecture, development, deployment and production support, using Python,
-   Django, DRF and React in an Agile team. Handles live production debugging and issue
-   resolution (log analysis, reproduce and fix production bugs). Mentors junior
+   Owns multi-tenant SaaS products end to end (Payroll, CRM, Inventory, Billing, Attendance,
+   Workforce Management) using Python, Django, DRF and React in an Agile team. Mentors junior
    developers (code reviews, task breakdowns, debugging help). Builds REST APIs with JWT, RBAC and
    permission-based access. Integrated Razorpay and Easebuzz (initiation, verification, transaction
    status). Optimizes DB/API performance (eliminates N+1 with select_related/prefetch_related,

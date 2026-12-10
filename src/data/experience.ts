@@ -13,8 +13,8 @@ export const experience: Role[] = [
     location: "Trivandrum",
     period: "Feb 2026 – Present",
     bullets: [
-      "Own 8 projects at GEOSYS end to end \u2014 both new builds from scratch and existing projects (Payroll, CRM, Inventory, Billing, Attendance, Workforce Management domains) \u2014 handling client requirements, architecture, development, deployment and production support, using Python, Django, DRF and React, in an Agile team.",
-      "Handle live production debugging and issue resolution: analyze server and application logs, reproduce and fix production bugs, and maintain stability and reliability.",      "Mentor junior developers through code reviews, technical guidance, task breakdowns and debugging help.",
+      "Own multi-tenant SaaS products from scratch (Payroll, CRM, Inventory, Billing, Attendance, Workforce Management) end to end, from requirements and architecture to deployment and production support, using Python, Django, DRF and React, in an Agile team.",
+      "Mentor junior developers through code reviews, technical guidance, task breakdowns and debugging help.",
       "Design and build RESTful APIs with JWT authentication, RBAC and permission-based access, enabling secure integration with React frontends and third-party services.",
       "Integrate Razorpay and Easebuzz payment gateways: payment initiation, verification and transaction status handling.",
       "Optimize database and API performance across multiple RDBMS by eliminating N+1 queries (select_related, prefetch_related), adding indexes and tuning queries.",

@@ -32,9 +32,7 @@ function offlineAnswer(qRaw: string): string {
   if (/(email|contact|reach|hire|job|work|opportunit|role|available|open to)/.test(q))
     return `Adhil is **actively changing jobs** and open to Python Full Stack roles. Email **${email}** or connect on [LinkedIn](${profile.linkedinUrl}).`;
   if (/(current|work|geosys|trivandrum|employer|company)/.test(q))
-    return `Adhil is currently a **Python Full Stack Developer at GEOSYS IT SOLUTIONS, Trivandrum** (since Feb 2026), working on **8 projects** — new end-to-end builds and existing SaaS projects across Payroll, CRM, Inventory, Billing, Attendance and Workforce Management — with Django, DRF and React, including client requirements and live production debugging.`;
-  if (/(how many|number of|projects|saas|debugging|client|requirement)/.test(q))
-    return `At GEOSYS Adhil has worked on **8 projects** — both new end-to-end builds and existing projects — across **6 SaaS domains** (Payroll, CRM, Inventory, Billing, Attendance, Workforce Management). His work includes handling client requirements, development, deployment and live production debugging.`;
+    return `Adhil is currently a **Python Full Stack Developer at GEOSYS IT SOLUTIONS, Trivandrum** (since Feb 2026), building multi-tenant SaaS — Payroll, CRM, Inventory, Billing, Attendance and Workforce Management — with Django, DRF and React.`;
   if (/(mentor|junior|team|lead)/.test(q))
     return `Yes — at GEOSYS he mentors junior developers through code reviews, technical guidance, task breakdowns and debugging help.`;
   if (/(sentinel|rag|document|langchain|gemini|ai )/i.test(q)) {
