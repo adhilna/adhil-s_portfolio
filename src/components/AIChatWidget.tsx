@@ -19,12 +19,6 @@ import { skillGroups } from "@/data/skills";
 interface Message { role: "user" | "assistant"; content: string; id: string }
 
 const MAX_LEN = 1000;
-const DEFAULT_SUGGESTIONS = [
-  "Where does Adhil currently work?",
-  "Tell me about SentinelDocs",
-  "What's his experience with payments?",
-  "Is Adhil open to work?",
-];
 
 let seq = 0;
 const uid = () => `m-${Date.now()}-${seq++}`;
@@ -72,7 +66,6 @@ export function AIChatWidget() {
   const [messages, setMessages] = useState<Message[]>([
     { role: "assistant", content: "Hi! I'm Adhil's AI assistant. Ask me about his experience at GEOSYS, his Django/FastAPI/React projects, skills, or availability.", id: "welcome" },
   ]);
-  const [suggestions, setSuggestions] = useState<string[]>(DEFAULT_SUGGESTIONS);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -101,7 +94,7 @@ export function AIChatWidget() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: payload }),
       });
-      const data: { reply?: string; suggestions?: string[]; error?: string } = await res.json().catch(() => ({}));
+      const data: { reply?: string; error?: string } = await res.json().catch(() => ({}));
       if (!res.ok || !data.reply) throw new Error(data.error || `HTTP ${res.status}`);
       return data;
     };
@@ -119,7 +112,6 @@ export function AIChatWidget() {
         }
       }
       setMessages((p) => [...p, { role: "assistant", content: data.reply as string, id: uid() }]);
-      if (data.suggestions?.length) setSuggestions(data.suggestions);
     } catch (err) {
       // Graceful degradation: answer locally from typed data instead of dying.
       setMessages((p) => [...p, { role: "assistant", content: offlineAnswer(question), id: uid() }]);
@@ -162,13 +154,6 @@ export function AIChatWidget() {
                 <div className="flex gap-2.5" aria-label="Assistant is typing">
                   <span className="rounded-full border border-border bg-muted p-1.5" aria-hidden><Bot className="h-3.5 w-3.5" /></span>
                   <span className="flex items-center gap-1 rounded-2xl rounded-tl-md border border-border bg-muted/50 px-3.5 py-3"><span className="typing-dot h-1.5 w-1.5 rounded-full bg-muted-foreground" /><span className="typing-dot h-1.5 w-1.5 rounded-full bg-muted-foreground" /><span className="typing-dot h-1.5 w-1.5 rounded-full bg-muted-foreground" /></span>
-                </div>
-              )}
-              {suggestions.length > 0 && !isLoading && (
-                <div className="flex flex-wrap gap-1.5 pl-9" aria-label="Suggested questions">
-                  {suggestions.map((s) => (
-                    <button key={s} onClick={() => void send(s)} className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground">{s}</button>
-                  ))}
                 </div>
               )}
               {notice && <p className="rounded-xl border border-border bg-muted/50 px-3 py-2 text-[11px] text-muted-foreground" role="status">{notice}</p>}

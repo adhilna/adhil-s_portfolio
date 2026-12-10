@@ -4,12 +4,12 @@
 //                   (last message must be from the user; max 12 turns; 1000 chars each)
 // Server owns:      system prompt + grounded profile (api/_profile.js), the
 //                   Gemini key, rate limiting, origin check, upstream timeout.
-// Response:         { reply, suggestions? }  |  { error } with a proper status.
+// Response:         { reply }  |  { error } with a proper status.
 //
 // The old /api/generate { prompt } contract is kept working (see bottom) so
 // nothing breaks during rollout, but new clients must use this endpoint.
 
-import { PROFILE_CONTEXT, SUGGESTIONS } from "./_profile.js";
+import { PROFILE_CONTEXT } from "./_profile.js";
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 15;
@@ -98,7 +98,7 @@ async function callGemini(apiKey, messages) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: PROFILE_CONTEXT }] },
         contents: messages,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 600 },
+        generationConfig: { temperature: 0.2, topP: 0.85, topK: 20, maxOutputTokens: 450 },
       }),
     });
     const text = await res.text();
@@ -166,7 +166,7 @@ export default async function handler(req, res) {
     }
     const reply = (upstream.data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "").trim();
     if (!reply) return res.status(502).json({ error: "AI assistant returned an empty reply." });
-    return res.status(200).json({ reply, suggestions: SUGGESTIONS });
+    return res.status(200).json({ reply });
   } catch (err) {
     if (err?.name === "AbortError") {
       return res.status(504).json({ error: "The AI took too long to respond — please try again." });
