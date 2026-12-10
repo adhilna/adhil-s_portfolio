@@ -76,6 +76,10 @@ export function sanitizeConversation(body) {
       messages.push({ role, parts: [{ text: content }] });
     }
   }
+  // Gemini requires the conversation to START with a user turn. Clients often
+  // seed the chat with a welcome assistant message — drop leading non-user
+  // turns instead of rejecting the whole request.
+  while (messages.length && messages[0].role !== "user") messages.shift();
   if (!messages.length || messages[messages.length - 1].role !== "user") {
     return { error: "last message must be from the user", status: 400 };
   }

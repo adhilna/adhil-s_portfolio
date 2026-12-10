@@ -89,21 +89,42 @@ export function AIChatWidget() {
     setInput("");
     setIsLoading(true);
     setNotice(null);
-    try {
+    // Never send the seeded welcome message: Gemini requires conversations to
+    // start with a user turn, and server-side stripping is just a backstop.
+    const payload = history
+      .filter((m) => m.id !== "welcome")
+      .slice(-12)
+      .map(({ role, content }) => ({ role, content }));
+    const postChat = async () => {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // Last 12 turns, roles only — context/prompt stay on the server.
-        body: JSON.stringify({ messages: history.slice(-12).map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ messages: payload }),
       });
       const data: { reply?: string; suggestions?: string[]; error?: string } = await res.json().catch(() => ({}));
-      if (!res.ok || !data.reply) throw new Error(data.error || "unavailable");
+      if (!res.ok || !data.reply) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    };
+    try {
+      let data;
+      try {
+        data = await postChat();
+      } catch (firstErr) {
+        // One retry absorbs transient network / cold-start failures.
+        await new Promise((r) => setTimeout(r, 800));
+        try {
+          data = await postChat();
+        } catch {
+          throw firstErr;
+        }
+      }
       setMessages((p) => [...p, { role: "assistant", content: data.reply as string, id: uid() }]);
       if (data.suggestions?.length) setSuggestions(data.suggestions);
-    } catch {
+    } catch (err) {
       // Graceful degradation: answer locally from typed data instead of dying.
       setMessages((p) => [...p, { role: "assistant", content: offlineAnswer(question), id: uid() }]);
-      setNotice("Live AI is unavailable right now — answering from Adhil's profile data offline.");
+      const reason = err instanceof Error && err.message ? ` (${err.message})` : "";
+      setNotice(`Live AI is unavailable right now — answering from Adhil's profile data offline.${reason}`);
     } finally {
       setIsLoading(false);
     }
