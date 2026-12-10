@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import generate from "./api/generate.js";
+import chat from "./api/chat.js";
 import refine from "./api/refine.js";
 
 // Local dev only: mount the Vercel serverless functions (api/*.js) on the Vite
@@ -10,7 +10,8 @@ import refine from "./api/refine.js";
 // The Gemini key is read from .env.local (GOOGLE_API_KEY) and stays server-side.
 function localApi(env: Record<string, string>): Plugin {
   const handlers: Record<string, (req: never, res: never) => Promise<unknown>> = {
-    "/api/generate": generate as never,
+    "/api/chat": chat as never,
+    "/api/generate": chat as never,
     "/api/refine": refine as never,
   };
   return {
